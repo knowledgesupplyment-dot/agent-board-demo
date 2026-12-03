@@ -54,6 +54,16 @@ table.tbl td { padding:8px 10px; border-top:1px solid #e3ded2; line-height:1.6; 
 .gbar i { position:absolute; left:0; top:0; bottom:0; width:66%; background:#2f7d6b; border-radius:999px; }
 .gbar .mark { position:absolute; top:-4px; bottom:-4px; width:2px; background:#b0563f; }
 .gauge .cap { color:#66707a; font-size:13px; }
+
+.tabs { display:flex; gap:8px; margin:18px 0 6px; }
+.tabs button { font:inherit; font-size:15px; font-weight:700; padding:9px 26px; border-radius:999px; border:1.5px solid #1e3a5f; background:#fff; color:#1e3a5f; cursor:pointer; }
+.tabs button.on { background:#1e3a5f; color:#fff; }
+.fin-kpis { display:flex; flex-wrap:wrap; gap:12px; margin-bottom:14px; }
+.fin-kpis .bcard { flex:1 1 180px; }
+.fin-kpis .k .delta { color:#b0563f; font-weight:700; }
+.fin-kpis .k .up { color:#2f7d6b; font-weight:700; }
+table.tbl td.num, table.tbl th.num { text-align:right; font-variant-numeric:tabular-nums; }
+table.tbl tr.total td { font-weight:700; border-top:2px solid #b9c8dc; }
 footer { color:#66707a; font-size:13px; line-height:1.8; padding:4px 8px 20px; }
 </style></head>
 <body><div class="wrap">
@@ -61,6 +71,9 @@ footer { color:#66707a; font-size:13px; line-height:1.8; padding:4px 8px 20px; }
 <h1>オーナーボード（デモ）</h1>
 <p class="sub">架空の一人会社「青空工房」（金属加工）の経営ボードのサンプルです。基準日：2027年5月7日。すべて架空のデータによる実験記録で、実在の企業・個人のデータは含みません。ボタン類は無効化しています。</p>
 </header>
+<nav class="tabs"><button id="btn-board" class="on" onclick="showTab('board')">経営ボード</button><button id="btn-finance" onclick="showTab('finance')">財務</button></nav>
+<div id="tab-board">
+
 
 <section>
 <h2>決めること<span class="note">期限の近い順。背景色は残り期間で変化します</span></h2>
@@ -131,5 +144,48 @@ footer { color:#66707a; font-size:13px; line-height:1.8; padding:4px 8px 20px; }
 <div class="scroll"><table class="tbl"><thead><tr><th>ラン</th><th>開始%</th><th>終了%</th><th>増分</th><th>アラート</th></tr></thead><tbody><tr><td>exp20261202 試行A＋試行B（無料API編成）</td><td>43</td><td>60</td><td>17</td><td>段階アラート46%・ハードストップ51%を超過。APIキー取得と試行A・Bを通しで実施した分の消費。リセット（12-04 19:20）まで追加のランは止める</td></tr><tr><td>exp20261201 rotation2</td><td>41</td><td>43</td><td>2</td><td>段階アラート46%・ハードストップ51%は未発火</td></tr><tr><td>exp20261201 rotation1</td><td>38</td><td>40</td><td>2</td><td>段階アラート43%・ハードストップ48%は未発火</td></tr><tr><td>exp20261130 統合ラン</td><td>35</td><td>36</td><td>1</td><td>段階アラート未発火（開始35%→36%、+1pt）</td></tr><tr><td>exp20261130 サイクル4</td><td>33</td><td>34</td><td>1</td><td>段階アラート未発火（開始33%→34%、+1pt）</td></tr><tr><td>exp20261130 サイクル3（応対録と往復）</td><td>31</td><td>32</td><td>1</td><td>段階36%・ハード41%。未発火</td></tr><tr><td>exp20261130-c2</td><td>29</td><td>30</td><td>1</td><td>未発火（段階34%／ハード39%）</td></tr><tr><td>exp20261130（②案件）</td><td>26</td><td>28</td><td>2</td><td>段階アラート31％に届かず未発火</td></tr><tr><td>exp20261128c（ローテーション第3巡）</td><td>8</td><td>11</td><td>3</td><td>未発火</td></tr><tr><td>exp20261128b（ローテーション第2巡）</td><td>7</td><td>8</td><td>1</td><td>未発火</td></tr><tr><td>exp20261128（多モデル第1巡）</td><td>6</td><td>7</td><td>1</td><td>未発火</td></tr><tr><td>exp20261127b（有事）</td><td>24</td><td>28</td><td>4</td><td>段階アラート29％に届かず未発火。発火検証は3ラン通じて未了</td></tr><tr><td>exp20261127（環境）</td><td>21</td><td>24</td><td>3</td><td>段階アラート26％に届かず未発火</td></tr><tr><td>動学ラン（サイクル3〜7）</td><td>16</td><td>20</td><td>4</td><td>段階アラート21％に届かず未発火</td></tr><tr><td>サイクル2（静学）</td><td>11</td><td>12</td><td>1</td><td>未発火</td></tr><tr><td>サイクル1（静学）</td><td>10</td><td>11</td><td>1</td><td>未発火</td></tr></tbody></table></div>
 </section>
 
+</div>
+<div id="tab-finance" style="display:none">
+<section>
+<h2>財務サマリー<span class="note">3月決算。主要項目のみを入力した段階の表示例です</span></h2>
+<div class="fin-kpis">
+<div class="bcard"><div class="k">前期売上高（千円）</div><div class="v">29,640</div><div class="k">前期比 <span class="up">+24.0%</span></div></div>
+<div class="bcard"><div class="k">前期営業利益率</div><div class="v">4.5%</div><div class="k">前期（7.8%）から <span class="delta">低下</span></div></div>
+<div class="bcard"><div class="k">自己資本比率（前期末）</div><div class="v">63.8%</div><div class="k">4期連続で改善</div></div>
+<div class="bcard"><div class="k">現預金（2027年5月7日）</div><div class="v">668,360</div><div class="k">経営ボードの週末残高と一致</div></div>
+</div>
+<div class="scroll"><table class="tbl"><thead><tr><th>主要項目の推移（千円）</th><th class="num">第5期<br />2024年3月期</th><th class="num">第6期<br />2025年3月期</th><th class="num">第7期<br />2026年3月期</th><th class="num">第8期<br />2027年3月期</th></tr></thead><tbody><tr class=""><td>売上高</td><td class="num">14,820</td><td class="num">18,460</td><td class="num">23,910</td><td class="num">29,640</td></tr><tr class=""><td>売上総利益</td><td class="num">5,930</td><td class="num">7,570</td><td class="num">10,040</td><td class="num">11,560</td></tr><tr class=""><td>営業利益</td><td class="num">620</td><td class="num">1,120</td><td class="num">1,860</td><td class="num">1,320</td></tr><tr class=""><td>経常利益</td><td class="num">540</td><td class="num">1,030</td><td class="num">1,740</td><td class="num">1,240</td></tr><tr class=""><td>当期純利益</td><td class="num">380</td><td class="num">720</td><td class="num">1,210</td><td class="num">890</td></tr><tr class=""><td>総資産</td><td class="num">5,120</td><td class="num">5,940</td><td class="num">6,710</td><td class="num">7,180</td></tr><tr class=""><td>純資産</td><td class="num">1,760</td><td class="num">2,480</td><td class="num">3,690</td><td class="num">4,580</td></tr><tr class=""><td>自己資本比率（%）</td><td class="num">34.4</td><td class="num">41.8</td><td class="num">55.0</td><td class="num">63.8</td></tr><tr class=""><td>営業利益率（%）</td><td class="num">4.2</td><td class="num">6.1</td><td class="num">7.8</td><td class="num">4.5</td></tr></tbody></table></div>
+<p class="foot">売上は4期連続で伸びていますが、第8期は材料費の上昇で粗利率が42.0%→39.0%に下がり、営業利益率も低下しました。価格改定への対応（D-46）が当期の論点です。</p>
+</section>
+
+<section>
+<h2>業績の推移<span class="note">IR資料のイメージ</span></h2>
+<div class="box"><svg viewBox="0 0 880 300" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="売上高と営業利益の推移"><rect x="0" y="0" width="880" height="300" rx="8" fill="#ffffff"/><line x1="70" y1="258" x2="850" y2="258" stroke="#e3ded2" stroke-width="1"/><text x="62" y="262" text-anchor="end" font-size="11" fill="#66707a">0</text><line x1="70" y1="181" x2="850" y2="181" stroke="#e3ded2" stroke-width="1"/><text x="62" y="185" text-anchor="end" font-size="11" fill="#66707a">10,000</text><line x1="70" y1="105" x2="850" y2="105" stroke="#e3ded2" stroke-width="1"/><text x="62" y="109" text-anchor="end" font-size="11" fill="#66707a">20,000</text><line x1="70" y1="28" x2="850" y2="28" stroke="#e3ded2" stroke-width="1"/><text x="62" y="32" text-anchor="end" font-size="11" fill="#66707a">30,000</text><rect x="135" y="144" width="90" height="114" fill="#1e3a5f" rx="3"/><text x="180" y="136" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e3a5f">14,820</text><text x="180" y="282" text-anchor="middle" font-size="12" fill="#4a5568">2024年3月期</text><rect x="315" y="116" width="90" height="142" fill="#1e3a5f" rx="3"/><text x="360" y="108" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e3a5f">18,460</text><text x="360" y="282" text-anchor="middle" font-size="12" fill="#4a5568">2025年3月期</text><rect x="495" y="75" width="90" height="183" fill="#1e3a5f" rx="3"/><text x="540" y="67" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e3a5f">23,910</text><text x="540" y="282" text-anchor="middle" font-size="12" fill="#4a5568">2026年3月期</text><rect x="675" y="31" width="90" height="227" fill="#1e3a5f" rx="3"/><text x="720" y="23" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e3a5f">29,640</text><text x="720" y="282" text-anchor="middle" font-size="12" fill="#4a5568">2027年3月期</text><polyline points="180,187 360,129 540,44 720,106" fill="none" stroke="#2f7d6b" stroke-width="2.5"/><circle cx="180" cy="187" r="4.5" fill="#2f7d6b"/><text x="180" y="177" text-anchor="middle" font-size="12" font-weight="700" fill="#2f7d6b">620</text><circle cx="360" cy="129" r="4.5" fill="#2f7d6b"/><text x="360" y="119" text-anchor="middle" font-size="12" font-weight="700" fill="#2f7d6b">1,120</text><circle cx="540" cy="44" r="4.5" fill="#2f7d6b"/><text x="540" y="34" text-anchor="middle" font-size="12" font-weight="700" fill="#2f7d6b">1,860</text><circle cx="720" cy="106" r="4.5" fill="#2f7d6b"/><text x="720" y="96" text-anchor="middle" font-size="12" font-weight="700" fill="#2f7d6b">1,320</text><text x="70" y="16" font-size="11.5" fill="#66707a">単位：千円　棒＝売上高（左軸）／折れ線＝営業利益（右軸 0〜2,000）</text></svg></div>
+<div class="box"><svg viewBox="0 0 880 300" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="総資産・純資産と自己資本比率の推移"><rect x="0" y="0" width="880" height="300" rx="8" fill="#ffffff"/><line x1="70" y1="258" x2="850" y2="258" stroke="#e3ded2" stroke-width="1"/><text x="62" y="262" text-anchor="end" font-size="11" fill="#66707a">0</text><line x1="70" y1="143" x2="850" y2="143" stroke="#e3ded2" stroke-width="1"/><text x="62" y="147" text-anchor="end" font-size="11" fill="#66707a">4,000</text><line x1="70" y1="28" x2="850" y2="28" stroke="#e3ded2" stroke-width="1"/><text x="62" y="32" text-anchor="end" font-size="11" fill="#66707a">8,000</text><rect x="130" y="111" width="100" height="147" fill="#b9c8dc" rx="3"/><rect x="152" y="207" width="56" height="51" fill="#2f7d6b" rx="3"/><text x="180" y="103" text-anchor="middle" font-size="12.5" font-weight="700" fill="#4a5568">5,120</text><text x="180" y="282" text-anchor="middle" font-size="12" fill="#4a5568">2024年3月期</text><rect x="310" y="87" width="100" height="171" fill="#b9c8dc" rx="3"/><rect x="332" y="187" width="56" height="71" fill="#2f7d6b" rx="3"/><text x="360" y="79" text-anchor="middle" font-size="12.5" font-weight="700" fill="#4a5568">5,940</text><text x="360" y="282" text-anchor="middle" font-size="12" fill="#4a5568">2025年3月期</text><rect x="490" y="65" width="100" height="193" fill="#b9c8dc" rx="3"/><rect x="512" y="152" width="56" height="106" fill="#2f7d6b" rx="3"/><text x="540" y="57" text-anchor="middle" font-size="12.5" font-weight="700" fill="#4a5568">6,710</text><text x="540" y="282" text-anchor="middle" font-size="12" fill="#4a5568">2026年3月期</text><rect x="670" y="52" width="100" height="206" fill="#b9c8dc" rx="3"/><rect x="692" y="126" width="56" height="132" fill="#2f7d6b" rx="3"/><text x="720" y="44" text-anchor="middle" font-size="12.5" font-weight="700" fill="#4a5568">7,180</text><text x="720" y="282" text-anchor="middle" font-size="12" fill="#4a5568">2027年3月期</text><polyline points="180,179 360,162 540,132 720,111" fill="none" stroke="#8a5a00" stroke-width="2.5"/><circle cx="180" cy="179" r="4.5" fill="#8a5a00"/><text x="180" y="169" text-anchor="middle" font-size="12" font-weight="700" fill="#8a5a00">34.4%</text><circle cx="360" cy="162" r="4.5" fill="#8a5a00"/><text x="360" y="152" text-anchor="middle" font-size="12" font-weight="700" fill="#8a5a00">41.8%</text><circle cx="540" cy="132" r="4.5" fill="#8a5a00"/><text x="540" y="122" text-anchor="middle" font-size="12" font-weight="700" fill="#8a5a00">55.0%</text><circle cx="720" cy="111" r="4.5" fill="#8a5a00"/><text x="720" y="101" text-anchor="middle" font-size="12" font-weight="700" fill="#8a5a00">63.8%</text><text x="70" y="16" font-size="11.5" fill="#66707a">単位：千円　薄い棒＝総資産／濃い棒＝純資産／折れ線＝自己資本比率（右軸 0〜100%）</text></svg></div>
+</section>
+
+<section>
+<h2>当期の損益計算書<span class="note">第9期・2027年4月1日〜5月7日（速報値）</span></h2>
+<div class="scroll"><table class="tbl"><thead><tr><th>科目（千円）</th><th class="num">金額</th></tr></thead><tbody><tr class=""><td>売上高</td><td class="num">3,250</td></tr><tr class=""><td>売上原価</td><td class="num">1,930</td></tr><tr class="total"><td>売上総利益</td><td class="num">1,320</td></tr><tr class=""><td>販売費及び一般管理費</td><td class="num">940</td></tr><tr class="total"><td>営業利益</td><td class="num">380</td></tr><tr class=""><td>営業外収益</td><td class="num">6</td></tr><tr class=""><td>営業外費用</td><td class="num">18</td></tr><tr class="total"><td>経常利益</td><td class="num">368</td></tr></tbody></table></div>
+<p class="foot">決算整理前の速報値です。税金費用は未計上のため、当期純利益は表示していません。</p>
+</section>
+
+<section>
+<h2>貸借対照表<span class="note">2027年5月7日時点（速報値）</span></h2>
+<div class="scroll"><table class="tbl"><thead><tr><th>資産の部（千円）</th><th class="num">金額</th></tr></thead><tbody><tr class=""><td>現金及び預金</td><td class="num">668</td></tr><tr class=""><td>売掛金</td><td class="num">1,295</td></tr><tr class=""><td>棚卸資産</td><td class="num">390</td></tr><tr class="total"><td>流動資産合計</td><td class="num">2,353</td></tr><tr class=""><td>機械装置</td><td class="num">3,150</td></tr><tr class=""><td>建物・工具器具備品</td><td class="num">620</td></tr><tr class=""><td>土地</td><td class="num">330</td></tr><tr class="total"><td>固定資産合計</td><td class="num">4,100</td></tr><tr class="total"><td>資産合計</td><td class="num">6,453</td></tr></tbody></table></div>
+<div class="scroll" style="margin-top:12px"><table class="tbl"><thead><tr><th>負債・純資産の部（千円）</th><th class="num">金額</th></tr></thead><tbody><tr class=""><td>買掛金</td><td class="num">310</td></tr><tr class=""><td>短期借入金</td><td class="num">600</td></tr><tr class=""><td>未払金・預り金</td><td class="num">95</td></tr><tr class="total"><td>流動負債合計</td><td class="num">1,005</td></tr><tr class=""><td>長期借入金（役員借入）</td><td class="num">500</td></tr><tr class="total"><td>固定負債合計</td><td class="num">500</td></tr><tr class="total"><td>負債合計</td><td class="num">1,505</td></tr><tr class=""><td>資本金</td><td class="num">1,000</td></tr><tr class=""><td>利益剰余金</td><td class="num">3,948</td></tr><tr class="total"><td>純資産合計</td><td class="num">4,948</td></tr><tr class="total"><td>負債・純資産合計</td><td class="num">6,453</td></tr></tbody></table></div>
+<p class="foot">売掛金1,295千円のうち1,200千円はK-03（D社）の入金待ち分（06/30入金で確定）。短期借入金600千円はF-00（200千円）＋F-01（400千円）。役員借入500千円（F-06）は返済開始が2028年4月のため固定負債に表示しています。現預金668千円は、経営ボードの週末残高668,360円と対応します。</p>
+</section>
+</div>
+
 <footer>このボードは、複数のAIエージェントを「経営ボード」として編成する実験の表示層のサンプルです。台帳（Markdown）が正で、ボードはその生成物です。データはすべて架空のものです。</footer>
-</div></body></html>
+</div>
+<script>
+function showTab(t){
+  document.getElementById('tab-board').style.display = (t==='board') ? '' : 'none';
+  document.getElementById('tab-finance').style.display = (t==='finance') ? '' : 'none';
+  document.getElementById('btn-board').className = (t==='board') ? 'on' : '';
+  document.getElementById('btn-finance').className = (t==='finance') ? 'on' : '';
+}
+</script>
+</body></html>
