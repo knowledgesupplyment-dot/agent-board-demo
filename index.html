@@ -71,7 +71,7 @@ footer { color:#66707a; font-size:13px; line-height:1.8; padding:4px 8px 20px; }
 <h1>オーナーボード（デモ）</h1>
 <p class="sub">架空の一人会社「青空工房」（金属加工）の経営ボードのサンプルです。基準日：2027年5月7日。すべて架空のデータによる実験記録で、実在の企業・個人のデータは含みません。ボタン類は無効化しています。</p>
 </header>
-<nav class="tabs"><button id="btn-board" class="on" onclick="showTab('board')">経営ボード</button><button id="btn-finance" onclick="showTab('finance')">財務</button></nav>
+<nav class="tabs"><button id="btn-board" class="on" onclick="showTab('board')">経営ボード</button><button id="btn-finance" onclick="showTab('finance')">財務</button><button id="btn-kpi" onclick="showTab('kpi')">KPI</button></nav>
 <div id="tab-board">
 
 
@@ -178,14 +178,44 @@ footer { color:#66707a; font-size:13px; line-height:1.8; padding:4px 8px 20px; }
 </section>
 </div>
 
+<div id="tab-kpi" style="display:none">
+<section>
+<h2>KPI<span class="note">オーナーが「フォローしたい」と指定した指標だけを表示します</span></h2>
+<p class="foot">指標の定義（何を何で割るか、どの台帳から取るか）はKPI台帳に固定して記録します。定義が曖昧なまま数字だけが一人歩きしないようにするためです。もとになるデータが入力されていない指標は、表示の前に「どの入力が要るか」をエージェントが返します。</p>
+<div class="fin-kpis">
+<div class="bcard"><div class="k">受注残高（確定分）</div><div class="v">850,000</div><div class="k">定義：受注確定済み・未納品の案件の金額合計</div></div>
+<div class="bcard"><div class="k">最低維持ラインまでの余裕</div><div class="v">368,360</div><div class="k">定義：週末残高 668,360 − 最低維持ライン 300,000</div></div>
+</div>
+<div class="scroll"><table class="tbl"><thead><tr><th>受注残高の内訳</th><th>相手</th><th class="num">金額</th><th>納期</th></tr></thead><tbody>
+<tr><td>K-02 精密部品の量産初回ロット</td><td>C社</td><td class="num">850,000</td><td>06/18</td></tr>
+<tr class="total"><td>合計（確定分）</td><td></td><td class="num">850,000</td><td></td></tr>
+</tbody></table></div>
+<p class="foot">見込み段階のもの（K-05 G社の試作見積など）は確定分とは分けて扱い、この合計には入れません。</p>
+</section>
+
+<section>
+<h2>月次売上高<span class="note">2027年1月〜5月</span></h2>
+<div class="box"><svg viewBox="0 0 880 300" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="月次売上高"><rect x="0" y="0" width="880" height="300" rx="8" fill="#ffffff"/><line x1="70" y1="258" x2="850" y2="258" stroke="#e3ded2" stroke-width="1"/><text x="62" y="262" text-anchor="end" font-size="11" fill="#66707a">0</text><line x1="70" y1="192" x2="850" y2="192" stroke="#e3ded2" stroke-width="1"/><text x="62" y="196" text-anchor="end" font-size="11" fill="#66707a">1,000</text><line x1="70" y1="127" x2="850" y2="127" stroke="#e3ded2" stroke-width="1"/><text x="62" y="131" text-anchor="end" font-size="11" fill="#66707a">2,000</text><line x1="70" y1="61" x2="850" y2="61" stroke="#e3ded2" stroke-width="1"/><text x="62" y="65" text-anchor="end" font-size="11" fill="#66707a">3,000</text><rect x="108" y="115" width="84" height="143" fill="#1e3a5f" rx="3"/><text x="150" y="107" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e3a5f">2,180</text><text x="150" y="282" text-anchor="middle" font-size="12" fill="#4a5568">1月</text><rect x="278" y="96" width="84" height="162" fill="#1e3a5f" rx="3"/><text x="320" y="88" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e3a5f">2,460</text><text x="320" y="282" text-anchor="middle" font-size="12" fill="#4a5568">2月</text><rect x="448" y="53" width="84" height="205" fill="#1e3a5f" rx="3"/><text x="490" y="45" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e3a5f">3,120</text><text x="490" y="282" text-anchor="middle" font-size="12" fill="#4a5568">3月</text><rect x="618" y="86" width="84" height="172" fill="#1e3a5f" rx="3"/><text x="660" y="78" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e3a5f">2,610</text><text x="660" y="282" text-anchor="middle" font-size="12" fill="#4a5568">4月</text><rect x="758" y="216" width="84" height="42" fill="#1e3a5f" rx="3"/><text x="800" y="208" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e3a5f">640</text><text x="800" y="282" text-anchor="middle" font-size="12" fill="#4a5568">5月（7日まで）</text><text x="70" y="16" font-size="11.5" fill="#66707a">単位：千円</text></svg></div>
+<p class="foot">定義：各月に検収・納品が完了した金額の合計（入金ベースではありません）。4月と5月（7日まで）の合計3,250千円は、財務タブの当期PLの売上高と一致します。</p>
+</section>
+
+<section>
+<h2>月次粗利率<span class="note">2027年1月〜5月</span></h2>
+<div class="box"><svg viewBox="0 0 880 300" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="月次粗利率"><rect x="0" y="0" width="880" height="300" rx="8" fill="#ffffff"/><line x1="70" y1="258" x2="850" y2="258" stroke="#e3ded2" stroke-width="1"/><text x="62" y="262" text-anchor="end" font-size="11" fill="#66707a">35%</text><line x1="70" y1="143" x2="850" y2="143" stroke="#e3ded2" stroke-width="1"/><text x="62" y="147" text-anchor="end" font-size="11" fill="#66707a">40%</text><line x1="70" y1="28" x2="850" y2="28" stroke="#e3ded2" stroke-width="1"/><text x="62" y="32" text-anchor="end" font-size="11" fill="#66707a">45%</text><polyline points="150,115 320,132 490,148 660,129 800,129" fill="none" stroke="#2f7d6b" stroke-width="2.5"/><circle cx="150" cy="115" r="4.5" fill="#2f7d6b"/><text x="150" y="105" text-anchor="middle" font-size="12" font-weight="700" fill="#2f7d6b">41.2%</text><text x="150" y="282" text-anchor="middle" font-size="12" fill="#4a5568">1月</text><circle cx="320" cy="132" r="4.5" fill="#2f7d6b"/><text x="320" y="122" text-anchor="middle" font-size="12" font-weight="700" fill="#2f7d6b">40.5%</text><text x="320" y="282" text-anchor="middle" font-size="12" fill="#4a5568">2月</text><circle cx="490" cy="148" r="4.5" fill="#2f7d6b"/><text x="490" y="138" text-anchor="middle" font-size="12" font-weight="700" fill="#2f7d6b">39.8%</text><text x="490" y="282" text-anchor="middle" font-size="12" fill="#4a5568">3月</text><circle cx="660" cy="129" r="4.5" fill="#2f7d6b"/><text x="660" y="119" text-anchor="middle" font-size="12" font-weight="700" fill="#2f7d6b">40.6%</text><text x="660" y="282" text-anchor="middle" font-size="12" fill="#4a5568">4月</text><circle cx="800" cy="129" r="4.5" fill="#2f7d6b"/><text x="800" y="119" text-anchor="middle" font-size="12" font-weight="700" fill="#2f7d6b">40.6%</text><text x="800" y="282" text-anchor="middle" font-size="12" fill="#4a5568">5月（7日まで）</text><text x="70" y="16" font-size="11.5" fill="#66707a">定義：売上総利益 ÷ 売上高（月次）</text></svg></div>
+<p class="foot">材料費の上昇で3月に39.8%まで低下し、その後は横ばい。価格改定への回答（D-46）の結果が、来月以降のこの線に効いてきます。</p>
+</section>
+</div>
+
 <footer>このボードは、複数のAIエージェントを「経営ボード」として編成する実験の表示層のサンプルです。台帳（Markdown）が正で、ボードはその生成物です。データはすべて架空のものです。</footer>
 </div>
 <script>
 function showTab(t){
   document.getElementById('tab-board').style.display = (t==='board') ? '' : 'none';
   document.getElementById('tab-finance').style.display = (t==='finance') ? '' : 'none';
+  document.getElementById('tab-kpi').style.display = (t==='kpi') ? '' : 'none';
   document.getElementById('btn-board').className = (t==='board') ? 'on' : '';
   document.getElementById('btn-finance').className = (t==='finance') ? 'on' : '';
+  document.getElementById('btn-kpi').className = (t==='kpi') ? 'on' : '';
 }
 </script>
 </body></html>
