@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>一人企業でも、まるでスタッフがいるような経営を。 ― 再現キット入口ページ</title>
+<style>
+  :root{
+    --bg:#faf6ee; --surface:#fffdf8; --ink:#0f1b2d; --muted:#5a6472;
+    --accent:#a35f00; --accent2:#2f7d6b; --border:#e3dcc9; --navy:#16324f;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP",sans-serif;
+    line-height:1.8;font-size:16px;}
+  .wrap{max-width:880px;margin:0 auto;padding:0 20px 64px;}
+  header{padding:56px 0 8px;text-align:center;}
+  .kicker{color:var(--accent);font-weight:700;letter-spacing:.14em;font-size:13px;}
+  h1{font-size:32px;line-height:1.45;margin:14px 0 18px;font-weight:800;}
+  .sub{font-size:17px;color:var(--ink);max-width:640px;margin:0 auto;}
+  section{margin-top:44px;}
+  h2{font-size:21px;font-weight:800;border-left:5px solid var(--accent);
+    padding-left:12px;line-height:1.5;margin:0 0 16px;}
+  .card{background:var(--surface);border:1px solid var(--border);border-radius:12px;
+    padding:22px 24px;box-shadow:0 1px 3px rgba(15,27,45,.05);}
+  .eyes{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+  .eye h3{margin:0 0 6px;font-size:16px;}
+  .eye p{margin:0;color:var(--muted);font-size:15px;}
+  .eye .tag{display:inline-block;font-size:12px;font-weight:700;color:#fff;
+    background:var(--navy);border-radius:999px;padding:2px 10px;margin-bottom:8px;}
+  .eye.micro .tag{background:var(--accent2);}
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;counter-reset:step;}
+  .step{background:var(--surface);border:1px solid var(--border);border-radius:12px;
+    padding:20px 18px;text-align:center;}
+  .step .num{display:inline-flex;align-items:center;justify-content:center;
+    width:34px;height:34px;border-radius:50%;background:var(--accent);color:#fff;
+    font-weight:800;margin-bottom:10px;}
+  .step p{margin:0;font-weight:700;line-height:1.6;}
+  .note{text-align:center;color:var(--muted);margin-top:14px;font-size:15px;}
+  .cta{display:block;text-align:center;margin:26px auto 0;max-width:420px;
+    background:var(--accent);color:#fff;text-decoration:none;font-weight:800;
+    font-size:18px;padding:16px 24px;border-radius:999px;}
+  .cta:hover{opacity:.92;}
+  .frame{border:1px solid var(--border);border-radius:12px;overflow:hidden;background:#fff;}
+  .frame iframe{width:100%;height:540px;border:0;display:block;}
+  .cap{color:var(--muted);font-size:14px;margin-top:8px;}
+  .cap a{color:var(--accent2);font-weight:700;}
+  .chat{background:#e9e4d8;border-radius:12px;padding:18px;}
+  .msg{max-width:82%;padding:10px 14px;border-radius:14px;margin:10px 0;font-size:15px;line-height:1.7;}
+  .msg.ai{background:#fff;border-bottom-left-radius:4px;}
+  .msg.me{background:var(--accent2);color:#fff;margin-left:auto;border-bottom-right-radius:4px;}
+  .msg .who{font-size:12px;font-weight:700;color:var(--muted);margin-bottom:2px;}
+  .msg.me .who{color:#dff0ea;}
+  .doc{font-size:15px;}
+  .doc h3{margin:0 0 8px;font-size:16px;}
+  .doc table{border-collapse:collapse;width:100%;margin:10px 0;font-size:14px;}
+  .doc td,.doc th{border:1px solid var(--border);padding:6px 10px;text-align:left;}
+  .doc th{background:#f3eddc;}
+  .faq dt{font-weight:800;margin-top:18px;}
+  .faq dd{margin:4px 0 0;color:var(--ink);}
+  .lp{text-align:center;}
+  .lp a{color:var(--accent2);font-weight:700;}
+  footer{margin-top:56px;border-top:1px solid var(--border);padding-top:16px;
+    color:var(--muted);font-size:13px;}
+  @media (max-width:640px){
+    h1{font-size:25px;}
+    .eyes,.steps{grid-template-columns:1fr;}
+    .frame iframe{height:460px;}
+    header{padding-top:40px;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="kicker">再現キット</div>
+  <h1>一人企業でも、まるでスタッフがいるような<br>経営を。</h1>
+  <p class="sub">あなたのAIが、会社の情報を整理して、判断が必要な案件をまとめて持ってきます。あなたは、考えをまとめて、判断し、指示することに集中できます。</p>
+</header>
+
+<section>
+  <h2>鳥の目とアリの目で経営をサポート</h2>
+  <div class="eyes">
+    <div class="card eye">
+      <span class="tag">鳥の目 ― 全体</span>
+      <h3>オーナーボードで会社全体の「今」を</h3>
+      <p>決めること、見守ること、お金の流れ。会社の全体像が一枚で見えます。</p>
+    </div>
+    <div class="card eye micro">
+      <span class="tag">アリの目 ― 個別</span>
+      <h3>判断ファイルで案件を一つひとつ</h3>
+      <p>判断が必要な案件は、背景と推奨をまとめたファイルで、一件ごとに提示されます。</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>始めるのは3ステップだけ！</h2>
+  <div class="steps">
+    <div class="step"><span class="num">1</span><p>再現キット（Zip）の<br>ダウンロード</p></div>
+    <div class="step"><span class="num">2</span><p>自分のMuseのチャットに<br>Zipを添付</p></div>
+    <div class="step"><span class="num">3</span><p>「始めたい」の一言</p></div>
+  </div>
+  <p class="note">あとは案内どおりに進めるだけ。開始まで約5分。</p>
+  <a class="cta" href="https://drive.google.com/file/d/1RyMQpsepKfUWDxiMyZo_sKtayMHsdQRJ/view">キットをダウンロードする</a>
+</section>
+
+<section>
+  <h2>意思決定を支える3点セット</h2>
+
+  <p style="font-weight:700;margin-bottom:8px;">1．オーナーボード（実物のデモ）</p>
+  <div class="frame">
+    <iframe src="https://knowledgesupplyment-dot.github.io/agent-board-demo/" title="オーナーボード（デモ）" loading="lazy"></iframe>
+  </div>
+  <p class="cap">架空の会社「青空工房」のデモです。実際に触れます：
+    <a href="https://knowledgesupplyment-dot.github.io/agent-board-demo/" target="_blank" rel="noopener">デモを大きく開く</a></p>
+
+  <p style="font-weight:700;margin:26px 0 8px;">2．チャット（入力も判断も、チャットだけ）</p>
+  <div class="chat">
+    <div class="msg ai"><div class="who">AI</div>新しい判断案件があります。D-46「山田金属の価格改定と支払条件変更にどう回答するか」です。価格改定率に食い違い（本文5%・実際は+8%）があるため、確認してからの回答を推奨します。判断ファイルを作成しました。</div>
+    <div class="msg me"><div class="who">あなた</div>承認。あと、食い違いが生じた背景や理由も確認しておいて。</div>
+    <div class="msg ai"><div class="who">AI</div>記録しました。判断はボードと台帳に反映済みです。次に決めることは現時点でありません。</div>
+  </div>
+  <p class="cap">専用のソフトは要りません。情報の入力も、判断を示すのも、すべてチャットで完結します。</p>
+
+  <p style="font-weight:700;margin:26px 0 8px;">3．判断ファイル（実例の抜粋）</p>
+  <div class="card doc">
+    <h3>D-46 山田金属（材料仕入先）の価格改定と支払条件変更にどう回答するか</h3>
+    <table>
+      <tr><th style="width:22%;">期限</th><td>2027-05-28（先方の指定）</td></tr>
+      <tr><th>背景</th><td>仕入先から、材料価格の改定（1,000円/kg→1,080円/kg）と、支払条件の変更（翌月末払い→翌月10日払い）の相談が届いた。</td></tr>
+      <tr><th>推奨</th><td>価格改定は、率の食い違いを確認してから回答する。1,000円→1,080円は+8%であり、メール本文の「改定率5%」と一致しない。月300kgの購入では、8%なら月24,000円の増、5%なら月15,000円の増で、差は月9,000円になる。支払条件の変更は、7月の資金繰りの見通しを確認したうえで回答し、即答しない。</td></tr>
+      <tr><th>判断の意味合い</th><td>承認＝推奨どおり回答する／却下＝現行条件の維持を伝える／保留＝回答を先送りする（期限までの余裕は減っていく）。</td></tr>
+    </table>
+    <p class="cap" style="margin:0;">※ 架空の会社のデモデータによる実例です。</p>
+  </div>
+</section>
+
+<section>
+  <h2>よくある質問</h2>
+  <dl class="faq">
+    <dt>お金はかかりますか？</dt>
+    <dd>無料枠で始められます。</dd>
+    <dt>自社のデータを入れて大丈夫ですか？</dt>
+    <dd>まずは架空の会社のシナリオで試せます。実データを扱う場合の注意点は、開始時に説明があります。</dd>
+    <dt>パソコンに詳しくなくてもできますか？</dt>
+    <dd>チャットで進みます。ユーザーがやるのは、提示された案件に判断を示すことです。</dd>
+  </dl>
+  <a class="cta" href="https://drive.google.com/file/d/1RyMQpsepKfUWDxiMyZo_sKtayMHsdQRJ/view">キットをダウンロードする</a>
+</section>
+
+<section class="lp">
+  <h2 style="border:0;padding:0;">仕組みを詳しく知りたい方へ</h2>
+  <p>このプロジェクトの考え方や実験の記録は、LPにまとめています。<br>
+  <a href="https://satin-butterfly-cdf.notion.site/4288b9f38939817daa45fb50840a1a6c" target="_blank" rel="noopener">LPを見る（Notion）</a></p>
+</section>
+
+<footer>
+  <p>※ このキットは、Metaが提供するAIサービス「Muse」で使うための、非公式の活用キットです。Meta公式の製品・サービスではありません。</p>
+  <p>※ デモ・判断ファイルの実例は、架空の会社（青空工房）のデータによるものです。実在の企業・取引とは関係ありません。</p>
+</footer>
+
+</div>
+</body>
+</html>
