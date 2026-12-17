@@ -1,0 +1,51 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>つむぎノート（サンプル）</title><style>
+:root{color-scheme:light dark;--bg:#f4f1e8;--surface:#fffdf7;--muted-surface:#ece7da;--text:#1d2733;--muted:#5c6875;--border:#d8d0bf;--accent:#176b5d;--accent2:#b7791f;--good:#2f7d6b;--warn:#a86a00;--bad:#b0563f;--info:#5b7fa6;--fig:#fffdf7;--radius:16px}
+@media(prefers-color-scheme:dark){:root{--bg:#141a20;--surface:#1e262e;--muted-surface:#28323c;--text:#eef2f4;--muted:#b8c2ca;--border:#3d4a55;--accent:#63c7b2;--accent2:#e0aa4e;--good:#63c7b2;--warn:#e0aa4e;--bad:#e08a76;--info:#9dbbd8;--fig:#fffdf7}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:"Hiragino Sans","Noto Sans JP",sans-serif;line-height:1.65}
+main{max-width:1080px;margin:auto;padding:28px 18px 40px}.kicker{color:var(--accent);font-weight:700;letter-spacing:.08em;font-size:.9rem}
+h1{font-size:clamp(1.7rem,4vw,2.6rem);line-height:1.25;margin:.25rem 0}.character{font-size:1.05rem;margin:.2rem 0}.updated{color:var(--muted);font-size:.88rem}
+.lead{display:grid;gap:8px;margin:20px 0}.lead p{margin:0;background:var(--surface);border:1px solid var(--border);border-left:5px solid var(--accent2);border-radius:12px;padding:10px 14px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:18px 0}.kpi{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:14px}.kpi b{font-size:1.7rem;display:block}.kpi span{color:var(--muted);font-size:.88rem}
+.grid{display:grid;gap:16px;margin:16px 0}@media(min-width:900px){.grid{grid-template-columns:1fr 1fr}}
+section.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:18px;margin:16px 0}.grid section.card{margin:0}
+h2{font-size:1.2rem;margin:0 0 12px;padding-left:10px;border-left:5px solid var(--accent)}
+table{width:100%;border-collapse:collapse;font-size:.94rem}th,td{padding:8px 6px;border-bottom:1px solid var(--border);text-align:left;vertical-align:top}td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+.tag{display:inline-block;border:1px solid currentColor;border-radius:999px;padding:0 8px;font-size:.8rem;white-space:nowrap}.good{color:var(--good)}.warn{color:var(--warn)}.bad{color:var(--bad)}.info{color:var(--info)}
+.decision{border:1px solid var(--border);border-radius:12px;padding:12px;margin:10px 0;background:var(--muted-surface)}.decision p{margin:.3rem 0}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}button{font:inherit;border:1px solid var(--accent);color:var(--accent);background:transparent;border-radius:999px;padding:5px 12px}button:disabled{opacity:.75;cursor:not-allowed}
+details{margin-top:8px}summary{cursor:pointer;color:var(--accent)}
+.bars{display:grid;gap:8px}.bar-row{display:grid;grid-template-columns:90px 1fr 64px;gap:10px;align-items:center}.track{height:14px;background:var(--muted-surface);border-radius:99px;overflow:hidden}.fill{height:100%;background:var(--accent)}
+figure{margin:0;background:var(--fig);color:#1d2733;border-radius:12px;padding:10px}figcaption{color:#44515d;font-size:.88rem}
+.fuel .track{height:18px}.fuel .fill{background:var(--accent2)}.note{color:var(--muted);font-size:.88rem}ul{margin:.4rem 0;padding-left:1.3rem}
+:root{--bg:#f3efe2;--surface:#fffdf5;--muted-surface:#e9e2cd;--accent:#5c7031;--accent2:#b7791f}@media(prefers-color-scheme:dark){:root{--bg:#1a1d15;--surface:#252a1e;--muted-surface:#313827;--accent:#b5cc8a}}</style></head><body><main>
+<div class="kicker">畑と売り場をつなぐ</div><h1>つむぎノート</h1><p class="character">出荷の約束と人のつながりを置く場所</p>
+<p class="updated">更新：2026-12-17 22:00（基準日：2026-12-17）　※架空データのサンプル見本です。ボタンは無効化されています。</p>
+
+<div class="lead"><p>明日の出荷は6軒分、品目は11種類です。</p><p>価格札の確認が2件残っています。</p><p>先週の売れ残りは少なく、葉物がよく動きました。</p></div>
+<div class="kpis"><div class="kpi"><span>明日の出荷者</span><b>6軒</b><span>確定分のみ</span></div><div class="kpi"><span>品目</span><b>11種</b><span>季節の野菜中心</span></div><div class="kpi"><span>確認待ち</span><b>2件</b><span>価格札</span></div><div class="kpi"><span>先週の販売率</span><b>86%</b><span>214点中184点</span></div></div>
+<div class="grid"><section class="card"><h2>出荷の要所</h2><table><tr><th>品目</th><th class="num">予定数</th><th>状態</th></tr>
+<tr><td>ほうれん草</td><td class="num">40束</td><td><span class="tag good">確定</span></td></tr><tr><td>大根</td><td class="num">35本</td><td><span class="tag good">確定</span></td></tr><tr><td>みかん</td><td class="num">60個</td><td><span class="tag warn">価格確認待ち</span></td></tr></table></section>
+<section class="card"><h2>待ち行列</h2><table><tr><th>作業</th><th class="num">滞り</th></tr><tr><td>価格札の確認</td><td class="num">1日</td></tr><tr><td>精算の照合</td><td class="num">0日</td></tr><tr><td>次週の品目相談</td><td class="num">3日</td></tr></table></section></div>
+<div class="grid"><section class="card"><h2>決めること</h2><div class="decision"><strong>D-01　みかんの価格を上げるか</strong> <span class="tag warn">あと2日</span><p>近くの売り場より少し安く、売れ行きは良好です。まず小さく上げる案があります。</p><div class="btns"><button type="button" disabled>承認</button><button type="button" disabled>保留</button><button type="button" disabled>却下</button><button type="button" disabled>詳しく教えて</button></div></div><div class="decision"><strong>D-02　年末の出荷日を増やすか</strong> <span class="tag warn">あと5日</span><p>出荷者の希望は分かれています。無理のない範囲を聞いています。</p><div class="btns"><button type="button" disabled>承認</button><button type="button" disabled>保留</button><button type="button" disabled>却下</button><button type="button" disabled>詳しく教えて</button></div></div></section>
+<section class="card"><h2>見守り中</h2><table><tr><th>項目</th><th>状態</th><th></th></tr><tr><td>D-03　直売所の年末営業</td><td>連絡待ち</td><td><button type="button" disabled>進捗を教えて</button></td></tr><tr><td>D-04　新しい出荷者の相談</td><td>様子見</td><td><button type="button" disabled>進捗を教えて</button></td></tr></table></section></div>
+<section class="card"><h2>関係者マップ</h2><figure><svg viewBox="0 0 640 360" width="100%" role="img" aria-label="関係者マップ">
+<rect width="640" height="360" fill="#fffdf7"/>
+<g stroke="#8a7a5c" stroke-width="3"><line x1="320" y1="180" x2="205" y2="105"/><line x1="320" y1="180" x2="440" y2="100"/><line x1="320" y1="180" x2="470" y2="245"/><line x1="320" y1="180" x2="180" y2="255"/></g>
+<g stroke="#8a7a5c" stroke-width="1.5" stroke-dasharray="6 5"><line x1="205" y1="105" x2="440" y2="100"/><line x1="180" y1="255" x2="470" y2="245"/></g>
+<g font-family="sans-serif" font-size="15" text-anchor="middle">
+<circle cx="320" cy="180" r="42" fill="#425c2f"/><text x="320" y="185" fill="white" font-size="13">取りまとめ役</text>
+<circle cx="205" cy="105" r="34" fill="#a9744f"/><text x="205" y="110" fill="white">出荷者A</text>
+<circle cx="440" cy="100" r="34" fill="#a9744f"/><text x="440" y="105" fill="white">出荷者B</text>
+<circle cx="470" cy="245" r="34" fill="#5b7fa6"/><text x="470" y="250" fill="white">直売所</text>
+<circle cx="180" cy="255" r="34" fill="#7a9a5b"/><text x="180" y="259" fill="white" font-size="11.5">配送の手伝い</text></g></svg>
+<figcaption>中心に近いほど直近の関わりが多い相手です。茶＝出荷、青灰＝販売先、緑＝手伝い。破線は推測の関係です。</figcaption></figure>
+<details><summary>関係者の概要を開く</summary><ul><li>出荷者A：週2回出荷。直近の接点は昨日。</li><li>出荷者B：週1回出荷。品目の相談中。</li><li>直売所：売り場と精算の窓口。</li><li>配送の手伝い：週末の集荷を担当。</li></ul></details></section>
+<section class="card"><h2>品目別の販売率</h2><div class="bars">
+<div class="bar-row"><span>葉物</span><div class="track"><div class="fill" style="width:92%"></div></div><span class="num">92%</span></div>
+<div class="bar-row"><span>根菜</span><div class="track"><div class="fill" style="width:84%"></div></div><span class="num">84%</span></div>
+<div class="bar-row"><span>果物</span><div class="track"><div class="fill" style="width:78%"></div></div><span class="num">78%</span></div></div></section>
+<div class="grid"><section class="card"><h2>最近の実り</h2><ul><li>12/16　出荷予定を前日の夕方にそろえられました。</li><li>12/13　価格札の型を統一しました。</li><li>12/10　売れ残りの記録を品目別に分けました。</li></ul></section>
+<section class="card"><h2>判断ログ</h2><table><tr><th>日付</th><th>判断</th></tr><tr><td>12/14</td><td>集荷の締め切りを前日18時にしました。</td></tr><tr><td>12/09</td><td>精算は週1回にまとめました。</td></tr></table></section></div>
+<section class="card fuel"><h2>燃料計</h2><p><strong>44%</strong> 使用（架空の値）</p><div class="track"><div class="fill" style="width:44%"></div></div><p class="note">集計時点：2026-12-17／リセット時点は実稼働時に本人の枠に合わせます。</p></section>
+</main></body></html>

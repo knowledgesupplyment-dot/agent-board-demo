@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>キットを作る実験キット『KIT TSUKURUTO（キット、作る人）』</title>
+<meta name="description" content="あなたが作ったアプリや仕組みを、受け手のエージェントが現地で組み立て直せる再現キットに整えるための実験キットです。">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<meta property="og:title" content="キットを作る実験キット『KIT TSUKURUTO（キット、作る人）』">
+<meta property="og:description" content="あなたが作ったその仕組みを、配れる形に。聞き取りから組み立て、検証、配布の形づくりまでを案内します。">
+<meta property="og:image" content="https://lh3.googleusercontent.com/d/16fJWCoLI0hmrB0vQgANi3iYskTIITMGg">
+<meta property="og:url" content="https://knowledgesupplyment-dot.github.io/agent-board-demo/kit-tsukuruto/">
+<meta property="og:type" content="website">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PNZH5S3W3N"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-PNZH5S3W3N');
+</script>
+<style>
+:root{color-scheme:light dark;--bg:#f4f1e8;--surface:#fffdf7;--muted-surface:#ece7da;--text:#1d2733;--muted:#55636f;--border:#d8d0bf;--accent:#176b5d;--accent2:#9a6200;--navy:#10243e;--on-navy:#f4f7fa}
+@media(prefers-color-scheme:dark){:root{--bg:#141a20;--surface:#1e262e;--muted-surface:#28323c;--text:#eef2f4;--muted:#b8c2ca;--border:#3d4a55;--accent:#63c7b2;--accent2:#e0aa4e}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:"Hiragino Sans","Noto Sans JP",sans-serif;line-height:1.75}
+.wrap{max-width:920px;margin:auto;padding:28px 20px 0}
+.hero{position:relative;border-radius:16px;overflow:hidden;background:url('https://lh3.googleusercontent.com/d/1BZE41YXC6YWNNNYPoxmIwPrE_WF5V22U') center 58%/cover no-repeat;background-attachment:fixed}
+.hero .panel{background:rgba(13,32,54,.58);margin:0;padding:56px 24px 48px;text-align:center;color:#f4f7fa}
+.kicker{color:#e8b45a;font-weight:700;letter-spacing:.1em;font-size:.98rem}
+h1{font-size:clamp(1.8rem,5vw,3rem);line-height:1.35;margin:16px auto 0;max-width:720px}
+.parallax{height:300px;border-radius:16px;margin:36px 0 6px;background-position:center;background-size:cover;background-repeat:no-repeat;background-attachment:fixed}
+@media(hover:none),(max-width:700px){.hero,.parallax{background-attachment:scroll}.parallax{height:220px}}
+@media(prefers-reduced-motion:reduce){.hero,.parallax{background-attachment:scroll}}
+main{padding:28px 0 56px}
+h2{font-size:1.45rem;margin:42px 0 14px;padding-left:12px;border-left:6px solid var(--accent)}
+h3{font-size:1.12rem;margin:0 0 8px}
+p{margin:.7rem 0}.lead{font-size:1.12rem}
+.steps{display:grid;gap:12px;margin:16px 0}@media(min-width:760px){.steps{grid-template-columns:repeat(3,1fr)}}
+.step,.card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:18px}
+.step b{display:block;color:var(--accent);font-size:1.5rem}
+.center{text-align:center}
+.btn{display:inline-block;background:var(--accent);color:#fff;text-decoration:none;font-weight:700;border-radius:999px;padding:14px 30px;margin:12px 0 4px}
+@media(prefers-color-scheme:dark){.btn{color:#10201c}}
+.note{color:var(--muted);font-size:.92rem}
+.disc{color:var(--muted);font-size:.85rem;max-width:660px;margin:14px auto 0;line-height:1.7;text-align:center}
+.points{display:grid;gap:14px}
+.levels{display:grid;gap:12px}@media(min-width:760px){.levels{grid-template-columns:repeat(3,1fr)}}
+.sample{margin:26px 0;width:min(1080px,calc(100vw - 40px));position:relative;left:50%;transform:translateX(-50%)}.sample iframe{width:100%;height:720px;border:1px solid var(--border);border-radius:16px;background:var(--surface)}
+@media(max-width:640px){.sample iframe{height:640px}}
+details{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:14px 18px;margin:10px 0}
+summary{cursor:pointer;font-weight:700}
+blockquote{border-left:5px solid var(--accent2);margin:14px 0;padding:6px 16px;background:var(--surface)}
+footer{border-top:1px solid var(--border);padding:24px 0 40px;color:var(--muted);font-size:.92rem}
+a{color:var(--accent)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero"><div class="panel">
+<div class="kicker">キットを作る実験キット『KIT TSUKURUTO（キット、作る人）』</div>
+<h1>あなたが作ったその仕組みを、配れる形に</h1>
+</div></header>
+<main>
+
+<p class="lead">作ることと、他人が再現できる形にすることは、別の仕事。でも、自分の環境でうまく回っている仕組みを、他の人の環境でも組み立て直せる形にしたいって思いませんか？</p>
+<p>このキットは、あなたが作ったアプリや仕組みを、受け手のエージェントが現地で組み立て直せる再現キットに整えるためのものです。聞き取りから組み立て、検証、配布の形づくりまでを、あなたのエージェントが案内します。</p>
+
+<h2>始めるのは3ステップだけ</h2>
+<div class="steps">
+<div class="step"><b>1</b><p>キット（Zip）のダウンロード</p></div>
+<div class="step"><b>2</b><p>MuseにZipを添付</p></div>
+<div class="step"><b>3</b><p>「再現キットを作りたい」の一言</p></div>
+</div>
+<p>あとは案内どおりに進めるだけです。案内の早い段階で注意事項が表示され、承諾をいただいてから先に進みます。</p>
+
+<p class="center"><a class="btn" href="https://drive.google.com/uc?export=download&amp;id=1dTYRvJcJi0HLA2JEPLnZLvhfbjeOS-do" onclick="gtag('event','kit_download',{kit:'kit-tsukuruto',location:'steps'})">キットをダウンロード（Ver.0.23）</a></p>
+<p class="disc">※ このキットは、あくまで実験を目的としたものです。利用に伴って、万一、利用者側に何らかの損害が生じたとしても、公開者はその責任を負いかねることをご了承ください。</p>
+<p class="disc">※ 約束は「再現できる形に整える」ところまでです。作ったキットが売れることや広まることは約束しません。</p>
+
+<h2>進み方</h2>
+<p>AIが、聞き取り → 組み立て → 検証 → 配布の形づくり → 運用設計と順を追って進めます。</p>
+<div class="points">
+<div class="card"><h3>1．聞き取りで、素材を集めます</h3>
+<p>あなたが作ったもの、持っている情報、仕事やくらしの中でのうれしかったことや困ったことなどを聞きとりながら、ボードに載せる素材を集めます。言葉にするのが苦手な方にも、AIが少しずつ丁寧に聞きとります。</p></div>
+<div class="card"><h3>2．実地で蓄積した部品を、作法として提案します</h3>
+<p>承諾ゲート、台帳、パーツ目録、デザインパターン、判断ボタンなどなど、実地で蓄積した部品を作法として蓄積しています。あなたの素材にあったまとめ方・整理の仕方をAIが考えて、提案します。配布と置き場、プロダクトページの作り方の作法も、やるかどうか選べるオプションとして入っています。</p></div>
+<div class="card"><h3>3．検証して、記録を残します</h3>
+<p>開発過程を経験していないサブエージェントを立て、ゼロベースで再現実験を行い、その中で生じた摩擦を数えて記録します。再現性の水準、摩擦の件数などが、受け取る側の判断材料になります。</p></div>
+</div>
+<p>このキットを使って再現キットを作る人を「作り手」、作られたキットを受け取って使う人を「使い手」と呼びます。決めるのは作り手と使い手であり、エージェントは判断材料を整えて判断を求めてきます。外部への送信や金銭の移動は仕組みの側では行わず、すべて下書きで止め、本人が承認する設計です。</p>
+
+<div class="parallax" role="img" aria-label="タネが弧を描いて落ち、芽が並ぶ線画" style="background-image:url('https://lh3.googleusercontent.com/d/1o8z9vS6kS5NeRB5f_a4POfWX345A5PNP')"></div>
+
+<h2>水準は、最初に選べます</h2>
+<p>ボードの見た目と素材の厚みは、最初に3つの水準から選ぶ形にしています。</p>
+<div class="levels">
+<div class="card"><h3>最小</h3><p>骨格だけを短時間で。パーツは2〜4点。</p></div>
+<div class="card"><h3>標準</h3><p>パーツ5〜7点と見本への反応1巡。まず目指す水準です。</p></div>
+<div class="card"><h3>作り込み</h3><p>パーツ8〜11点と見本への反応2巡。素材と手間が要ります。</p></div>
+</div>
+<p>型どおりに作れば既存の完成キットと同じ水準になるとは約束しません。水準と手間を先にそろえたうえで進めます。</p>
+
+<div class="parallax" role="img" aria-label="ノートとコンパス、書類、鉢植えの芽のある作業台" style="background-image:url('https://lh3.googleusercontent.com/d/1sPRu6Ca-Ox40FSe9aBVph4Tz0YW1y71q')"></div>
+
+<h2>このキットで作ったサンプル</h2>
+<p>このキットで、架空のシナリオで実際に作ったサンプルです。題材の違う3パターンを並べています。サンプルのデータはすべて架空のものです。ボタン類は無効化されています。画面は、題材と作り手の選択に合わせて変わります。</p>
+
+<div class="sample"><h3>仕事系：貸し音楽練習スタジオ（標準水準）</h3>
+<iframe src="sample-studio.html" title="スタジオ台帳ボード（サンプル）" loading="lazy"></iframe>
+<p><a href="sample-studio.html">サンプルを大きく開く</a>／<a href="https://lh3.googleusercontent.com/d/1SYkWK2vQNUrhYiIj7z0Z-35-mNXGSQjw">スクリーンショットで見る</a></p></div>
+
+<div class="sample"><h3>くらし・地域系：農産物直売の取りまとめ「つむぎノート」（標準水準）</h3>
+<iframe src="sample-tsumugi.html" title="つむぎノート（サンプル）" loading="lazy"></iframe>
+<p><a href="sample-tsumugi.html">サンプルを大きく開く</a>／<a href="https://lh3.googleusercontent.com/d/1wVQrOxnZxnBdv3mXmqkt84mplGax1FBr">スクリーンショットで見る</a></p></div>
+
+<div class="sample"><h3>趣味・記録系：野鳥観察「川辺の鳥ノート」（最小水準）</h3>
+<iframe src="sample-tori.html" title="川辺の鳥ノート（サンプル）" loading="lazy"></iframe>
+<p><a href="sample-tori.html">サンプルを大きく開く</a>／<a href="https://lh3.googleusercontent.com/d/11_4y6UoLA_qjCct617qK9JthXEDO-cHq">スクリーンショットで見る</a></p></div>
+
+<h2>検証記録の見方</h2>
+<p>作られたキットには、検証記録を積む台帳が同梱されます。再現性の水準（どこまで組み立て直せたか）、摩擦の件数と種類、未検証の範囲、直近の検証日が残ります。記録はキットの中に残るもので、どこかに場を設けて集めるものではありません。</p>
+<p>検証を省略して配布することもできますが、その場合は未検証として記録に残ります。省略を禁止するのではなく、省略が見える形にしています。検証は架空データによるもので、実データでの動作や成果を保証するものではありません。</p>
+
+<h2>ライセンスと出典表記</h2>
+<p>本キットは、私的利用・商業利用を問わず、自由に利用・改変できます。改変したものを公開する義務はありません。本キットで作ったキットを配布・販売することも自由です。</p>
+<p>その際は、作ったキットのREADME末尾と開始時の案内に、次の形で一行入れてください。型の名前と版だけであり、作り手の名前は求めません。</p>
+<blockquote>このキットは、キット作成キット「KIT TSUKURUTO」の型（Ver.0.23）で作られました。</blockquote>
+<p>ただし、本キットの利用や、本キットで作ったキットの利用に伴って生じた損害等について、公開者は責任を負いかねます。利用は各自の判断と責任で行ってください。</p>
+
+<p class="center"><a class="btn" href="https://drive.google.com/uc?export=download&amp;id=1dTYRvJcJi0HLA2JEPLnZLvhfbjeOS-do" onclick="gtag('event','kit_download',{kit:'kit-tsukuruto',location:'after_samples'})">キットをダウンロード（Ver.0.23）</a></p>
+<p class="disc">※ このキットは、あくまで実験を目的としたものです。利用に伴って、万一、利用者側に何らかの損害が生じたとしても、公開者はその責任を負いかねることをご了承ください。</p>
+
+<h2>よくある質問</h2>
+<details><summary>Q. 何が作れますか。</summary><p>A. 受け手のエージェントが文書を読んで現地で組み立てる形の仕組みが対象です。台帳とボードで回す業務の仕組み、秘書的な使い方、調査の手順、趣味の記録係などです。実行ファイルやライブラリなど、コードそのものの配布が本体のものは対象外です。</p></details>
+<details><summary>Q. 既に仕組みが回っていないと使えませんか。</summary><p>A. 自分の環境で回っている実物（台帳、ボード、会話の型）があると進めやすい形です。材料が薄い場合は、聞き取りで補います。何を作りたいか決まっていない段階の相談には向いていません。</p></details>
+<details><summary>Q. 言葉にするのが苦手でも大丈夫ですか。</summary><p>A. はい。AIが少しずつ丁寧に聞きとります。決まらない項目は、既定の置き方を示して未決定として記録し、止まらずに進めます。</p></details>
+<details><summary>Q. 実データをサンプルに入れてもいいですか。</summary><p>A. いいえ。サンプルは架空データのみで作ります。作り手本人の実データや、受け手の個人情報をキットに同梱しない形になっています。配布前の走査でも点検します。</p></details>
+<details><summary>Q. 検証は必須ですか。</summary><p>A. 手順の本編に入っていますが、巡回の深さは作り手と相談して決めます。省略して配布する選択もあり、その場合は未検証として記録に残ります。</p></details>
+<details><summary>Q. 料金はかかりますか。</summary><p>A. キット自体は実験として無償で配布しています。利用するサービスの利用条件と料金は、あなたのアカウントの条件に従います。外部サービスと接続する場合は、登録やキーの取得をご自身のアカウントの下でご自身で行ってください。認証情報をチャットで受け取ることはしません。</p></details>
+<details><summary>Q. 動作保証はありますか。</summary><p>A. あくまで実験目的のキットで無償で公開していますので、動作保証はありません。想定と違う動きや詰まった事例があれば、お問い合わせフォームからお知らせください。個別の回答は致しかねますが、アップデート時に反映するなど改良・改善に努めます。</p></details>
+<details><summary>Q. 配布ページまで作ってもらえますか。</summary><p>A. 配布と置き場、プロダクトページの作り方の作法が、やるかどうか選べるオプションとして入っています。入口ページ、ダウンロードの形、免責、サンプルの見せ方、FAQ、相互リンク、更新と巡回まで含みます。使う場合は、まず案をテキストで固めてから制作し、公開はあなたの了承を得てから行います。使わずに、zipの受け渡しや共有リンクだけで配る形も選べます。</p></details>
+<details><summary>Q. アップデートがあったらどうなりますか。</summary><p>A. 開始時と運用中の節目に、案内役が配布元を確認します。新しい版があれば、作成作業の台帳などのデータを残したまま引き継げることを添えて確認します。自分でダウンロードし直す手間はかけさせません。型の版が上がっても、既に作られたキットへ自動で反映されることはありません。取り込むかどうかは作り手ご自身が決めます。</p></details>
+
+<div class="parallax" role="img" aria-label="設計図の線から育った木と、その根元に芽吹く小さな芽" style="background-image:url('https://lh3.googleusercontent.com/d/1hMVeRM63no-fnjgVPQbRwXSsfGPz6z8Z')"></div>
+
+<h2>姉妹キット・関連デックとお問い合わせ</h2>
+<p>一人企業向けの実験キット『HITORIGUMI（ひとりぐみ）』と、個人向けの実験キット『おそばっぴ（OSOBAPPY）』も公開しています。どちらも、このキットが目指す「再現できる形」の実例です。</p>
+<p><a href="https://knowledgesupplyment-dot.github.io/agent-board-demo/start/">エージェント組織実験キット『HITORIGUMI』入口ページ</a><br>
+<a href="https://knowledgesupplyment-dot.github.io/agent-board-demo/osobappy/">追わない秘書「おそばっぴ」プロダクトページ</a></p>
+<p>考え方の背景は、コンセプトデックにまとめています。</p>
+<p><a href="https://speakerdeck.com/kazu_kitamura/sekkeizu-no-jidai-no-shinrai-no-tsukurikata-ver1">コンセプトデック「設計図の時代の『信頼』のつくりかた」（全14枚）</a><br>
+<a href="https://speakerdeck.com/kazu_kitamura/ishi-kettei-infura-o-ichinin-kaisha-nimo-jpn-en">コンセプトデック「意思決定インフラを、一人会社にも」（全25枚）</a></p>
+<p>ご質問やご感想は、<a href="https://docs.google.com/forms/d/e/1FAIpQLSdVyGyN8xFv9T-V0XO99QxAqzLYE0VdYf4J5xq3G5JymKQWkw/viewform">お問い合わせフォーム</a>からどうぞ。実データや実名は送らないでください。</p>
+
+</main>
+<footer>
+<p>※ このキットは、Metaが提供するAIサービス「Muse」で使うための、非公式の活用キットです。Meta公式の製品・サービスではありません。</p>
+<p>※ サンプルは架空のデータによるものです。実在の企業・個人とは関係ありません。</p>
+</footer>
+</div>
+</body>
+</html>

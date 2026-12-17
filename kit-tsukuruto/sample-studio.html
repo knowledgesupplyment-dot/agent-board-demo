@@ -1,0 +1,41 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>スタジオ台帳ボード（サンプル）</title><style>
+:root{color-scheme:light dark;--bg:#f4f1e8;--surface:#fffdf7;--muted-surface:#ece7da;--text:#1d2733;--muted:#5c6875;--border:#d8d0bf;--accent:#176b5d;--accent2:#b7791f;--good:#2f7d6b;--warn:#a86a00;--bad:#b0563f;--info:#5b7fa6;--fig:#fffdf7;--radius:16px}
+@media(prefers-color-scheme:dark){:root{--bg:#141a20;--surface:#1e262e;--muted-surface:#28323c;--text:#eef2f4;--muted:#b8c2ca;--border:#3d4a55;--accent:#63c7b2;--accent2:#e0aa4e;--good:#63c7b2;--warn:#e0aa4e;--bad:#e08a76;--info:#9dbbd8;--fig:#fffdf7}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:"Hiragino Sans","Noto Sans JP",sans-serif;line-height:1.65}
+main{max-width:1080px;margin:auto;padding:28px 18px 40px}.kicker{color:var(--accent);font-weight:700;letter-spacing:.08em;font-size:.9rem}
+h1{font-size:clamp(1.7rem,4vw,2.6rem);line-height:1.25;margin:.25rem 0}.character{font-size:1.05rem;margin:.2rem 0}.updated{color:var(--muted);font-size:.88rem}
+.lead{display:grid;gap:8px;margin:20px 0}.lead p{margin:0;background:var(--surface);border:1px solid var(--border);border-left:5px solid var(--accent2);border-radius:12px;padding:10px 14px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:18px 0}.kpi{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:14px}.kpi b{font-size:1.7rem;display:block}.kpi span{color:var(--muted);font-size:.88rem}
+.grid{display:grid;gap:16px;margin:16px 0}@media(min-width:900px){.grid{grid-template-columns:1fr 1fr}}
+section.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:18px;margin:16px 0}.grid section.card{margin:0}
+h2{font-size:1.2rem;margin:0 0 12px;padding-left:10px;border-left:5px solid var(--accent)}
+table{width:100%;border-collapse:collapse;font-size:.94rem}th,td{padding:8px 6px;border-bottom:1px solid var(--border);text-align:left;vertical-align:top}td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+.tag{display:inline-block;border:1px solid currentColor;border-radius:999px;padding:0 8px;font-size:.8rem;white-space:nowrap}.good{color:var(--good)}.warn{color:var(--warn)}.bad{color:var(--bad)}.info{color:var(--info)}
+.decision{border:1px solid var(--border);border-radius:12px;padding:12px;margin:10px 0;background:var(--muted-surface)}.decision p{margin:.3rem 0}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}button{font:inherit;border:1px solid var(--accent);color:var(--accent);background:transparent;border-radius:999px;padding:5px 12px}button:disabled{opacity:.75;cursor:not-allowed}
+details{margin-top:8px}summary{cursor:pointer;color:var(--accent)}
+.bars{display:grid;gap:8px}.bar-row{display:grid;grid-template-columns:90px 1fr 64px;gap:10px;align-items:center}.track{height:14px;background:var(--muted-surface);border-radius:99px;overflow:hidden}.fill{height:100%;background:var(--accent)}
+figure{margin:0;background:var(--fig);color:#1d2733;border-radius:12px;padding:10px}figcaption{color:#44515d;font-size:.88rem}
+.fuel .track{height:18px}.fuel .fill{background:var(--accent2)}.note{color:var(--muted);font-size:.88rem}ul{margin:.4rem 0;padding-left:1.3rem}
+:root{--bg:#eef2f0;--surface:#fbfdfc;--muted-surface:#e2eae7;--accent:#176b5d;--radius:18px}@media(prefers-color-scheme:dark){:root{--bg:#131b1a;--surface:#1d2826;--muted-surface:#273632}}</style></head><body><main>
+<div class="kicker">静かに回す、今日のスタジオ</div><h1>スタジオ台帳ボード</h1><p class="character">予約と点検の滞りを置く場所</p>
+<p class="updated">更新：2026-12-17 22:00（基準日：2026-12-17）　※架空データのサンプル見本です。ボタンは無効化されています。</p>
+
+<div class="lead"><p>今夜の予約は3件、うち1件は機材の確認待ちです。</p><p>清掃の滞りは1件だけになりました。</p><p>週末の稼働は先週より少し上がっています。</p></div>
+<div class="kpis"><div class="kpi"><span>今週の予約</span><b>18件</b><span>確定分のみ</span></div><div class="kpi"><span>稼働率</span><b>62%</b><span>31枠中19枠</span></div><div class="kpi"><span>点検の滞り</span><b>1件</b><span>2日経過</span></div><div class="kpi"><span>忘れ物の保管</span><b>4点</b><span>最長12日</span></div></div>
+<div class="grid"><section class="card"><h2>今日の要所</h2><table><tr><th>時刻</th><th>内容</th><th>状態</th></tr>
+<tr><td class="num">18:00</td><td>A室・ドラム練習</td><td><span class="tag good">確定</span></td></tr><tr><td class="num">19:30</td><td>B室・ボーカル録音</td><td><span class="tag warn">機材確認待ち</span></td></tr><tr><td class="num">21:00</td><td>A室・バンド練習</td><td><span class="tag good">確定</span></td></tr></table></section>
+<section class="card"><h2>待ち行列</h2><table><tr><th>作業</th><th class="num">滞り</th></tr><tr><td>マイクケーブルの点検</td><td class="num">2日</td></tr><tr><td>忘れ物への連絡</td><td class="num">1日</td></tr><tr><td>消耗品の補充</td><td class="num">0日</td></tr></table></section></div>
+<div class="grid"><section class="card"><h2>決めること</h2><div class="decision"><strong>D-01　週末の料金を据え置くか</strong> <span class="tag warn">あと3日</span><p>稼働率は上がっていますが、常連の予約が中心です。まず1か月様子を見る案を添えています。</p><div class="btns"><button type="button" disabled>承認</button><button type="button" disabled>保留</button><button type="button" disabled>却下</button><button type="button" disabled>詳しく教えて</button></div></div><div class="decision"><strong>D-02　古いアンプを修理に出すか</strong> <span class="tag warn">あと6日</span><p>修理費の見積もりが届きました。代替機は1台あります。</p><div class="btns"><button type="button" disabled>承認</button><button type="button" disabled>保留</button><button type="button" disabled>却下</button><button type="button" disabled>詳しく教えて</button></div></div></section>
+<section class="card"><h2>見守り中</h2><table><tr><th>項目</th><th>状態</th><th></th></tr><tr><td>D-03　修理業者の返信</td><td>連絡待ち</td><td><button type="button" disabled>進捗を教えて</button></td></tr><tr><td>D-04　年末年始の予約</td><td>様子見</td><td><button type="button" disabled>進捗を教えて</button></td></tr></table></section></div>
+<section class="card"><h2>稼働率の推移</h2><div class="bars">
+<div class="bar-row"><span>11月第3週</span><div class="track"><div class="fill" style="width:48%"></div></div><span class="num">48%</span></div>
+<div class="bar-row"><span>11月第4週</span><div class="track"><div class="fill" style="width:55%"></div></div><span class="num">55%</span></div>
+<div class="bar-row"><span>12月第1週</span><div class="track"><div class="fill" style="width:58%"></div></div><span class="num">58%</span></div>
+<div class="bar-row"><span>今週</span><div class="track"><div class="fill" style="width:62%"></div></div><span class="num">62%</span></div></div>
+<p class="note">確定した予約だけを数えています。見込みは混ぜていません。</p></section>
+<div class="grid"><section class="card"><h2>最近の実り</h2><ul><li>12/15　清掃チェックを予約表に一本化しました。</li><li>12/12　忘れ物の保管期限を決め、連絡が楽になりました。</li><li>12/09　常連の固定枠を台帳に移しました。</li></ul></section>
+<section class="card"><h2>判断ログ</h2><table><tr><th>日付</th><th>判断</th></tr><tr><td>12/14</td><td>平日夜の最低利用時間を2時間にしました。</td></tr><tr><td>12/10</td><td>機材点検を週1回にまとめました。</td></tr></table></section></div>
+<section class="card fuel"><h2>燃料計</h2><p><strong>38%</strong> 使用（架空の値）</p><div class="track"><div class="fill" style="width:38%"></div></div><p class="note">集計時点：2026-12-17／リセット時点は実稼働時に本人の枠に合わせます。</p></section>
+</main></body></html>
